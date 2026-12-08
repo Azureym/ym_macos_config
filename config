@@ -1,0 +1,148 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system: #
+#   /Users/sinman/Library/Application Support/com.mitchellh.ghostty/config
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options. Users should only need to set
+# options that they want to change from the default.
+#
+# Run `ghostty +show-config --default --docs` to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+#
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+# background = #123abc
+#
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+
+
+# ============================================================
+# Ghostty config
+# ============================================================
+
+# ------------------------------------------------------------
+# Theme & Font
+# ------------------------------------------------------------
+# theme = Kolorit
+theme = "Material Design Colors"
+# theme = "Nocturnal Winter"
+# theme = "Cobalt2"
+
+font-family = "JetBrains Mono"
+# font-family = "Cascadia Code"
+font-size = 13
+
+
+# ------------------------------------------------------------
+# Window size & state
+# ------------------------------------------------------------
+window-width = 120
+window-height = 49
+window-padding-balance = true
+window-save-state = always
+
+# 为分屏分界线设置一个自定义颜色
+# split-divider-color = #3e4451
+# more noticeable color
+split-divider-color = #ff9d00 
+# 让未聚焦的 Panel 更暗一些，强化分区感（默认 0.7，范围 0.15-1.0）
+unfocused-split-opacity = 0.6
+
+# ------------------------------------------------------------
+# macOS titlebar
+# ------------------------------------------------------------
+macos-titlebar-style = transparent
+# macos-titlebar-style = tabs
+
+
+# ------------------------------------------------------------
+# Cursor & resize overlay
+# ------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+# cursor-text = #1a1b26 # more noticeable color
+cursor-color = #3696c2
+
+resize-overlay = never
+
+
+# ------------------------------------------------------------
+# Scrollback
+# Maximum scrollback buffer size in BYTES.
+# 100000000 is about 100 MB.
+# ------------------------------------------------------------
+scrollback-limit = 50000000
+
+
+# ------------------------------------------------------------
+# Keybindings
+# ------------------------------------------------------------
+# Toggle main window visibility
+keybind = global:alt+space=toggle_visibility
+
+# Send Ctrl+_ / Ctrl+Enter / Shift+Enter as text
+keybind = ctrl+-=text:\x1f
+keybind = ctrl+enter=text:\n
+keybind = shift+enter=text:\n
+
+# Splits
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+
+# Reload config without restarting Ghostty
+keybind = cmd+shift+,=reload_config
+
+
+# ------------------------------------------------------------
+# Shell integration & terminal
+# ------------------------------------------------------------
+shell-integration = zsh
+shell-integration-features = no-cursor,sudo,no-title
+
+term = xterm-256color
+
+
+# ------------------------------------------------------------
+# Clipboard
+# ------------------------------------------------------------
+copy-on-select = clipboard
+
+
+# ------------------------------------------------------------
+# Notifications & close behavior
+# ------------------------------------------------------------
+# Requires shell integration, which is enabled above for zsh.
+notify-on-command-finish = always
+
+# Confirm before closing a surface that still has a running process.
+confirm-close-surface = true
+
+# Quit Ghostty when the last window is closed.
+quit-after-last-window-closed = true
+
