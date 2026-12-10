@@ -1,0 +1,81 @@
+[user]
+    name = muyang
+    email = azureym@hotmail.com
+# 用来控制git命令展示的各种颜色
+[color]
+    ui = auto
+    branch = auto
+    status = auto
+    interactive = auto
+    diff = auto
+[alias]
+    st = status
+    di = diff
+    ci = commit
+    co = checkout
+    br = branch
+    re = restore
+    sh = switch
+	ph = push
+
+
+	c = "!f() { [ -z \"$1\" ] && git add -A && git commit || git add -A && git commit -m \"$1\"; }; f"
+    pushc = "!git push origin \"$(git rev-parse --abbrev-ref HEAD)\"" # e.g. git pushc -- push current branch to remote with the same name
+    pushcn = "pushc --no-verify"
+    pullc = "!git pull origin \"$(git rev-parse --abbrev-ref HEAD)\"" # e.g. git pullc -- pull remote branch same name as local branch to local
+	acm = ! git add -A && git commit -m "$@" # usage: git ac "Fixed a bug and added a new feature"
+	ac = ! git add -A && git commit # "add and commit" usage: git ac
+	revertr = !sh -c 'git revert --no-commit "$1..$2" && git commit -m "Revert commits $1 through $2"' # ="revert range" git revertr <oldest_commit_hash> <newest_commit_hash>
+
+#    brsearch = "!f(){ git ls-remote | ggrep -i -P $1; }; f" # search remote branch without pull all the branches to local
+    brsearch = "!f(){ echo \"git remote branch list: \n--------------------\" && git remote show origin | ggrep -i -P $1 | gawk '!a[$1]++{print $1}'; }; f" # search remote branch without pull all the branches to local
+    # https://stackoverflow.com/questions/5188320/how-can-i-get-a-list-of-git-branches-ordered-by-most-recent-commit
+    brs = "branch -v --sort=committerdate"
+    brsr = "branch -v --sort=-committerdate"
+    # ATTENTION: All aliases prefixed with ! run in /bin/sh make sure you use sh syntax, not bash/zsh or whatever
+    # refbranch: which branch the ahead and behind columns are calculated against. Default master
+    #count: how many recent branches to show. Default 20
+    rb = "!r() { refbranch=$1 count=$2; git for-each-ref --sort=-committerdate refs/heads --format='%(refname:short)|%(HEAD)%(color:yellow)%(refname:short)|%(color:bold green)%(committerdate:relative)|%(color:blue)%(subject)|%(color:magenta)%(authorname)%(color:reset)' --color=always --count=${count:-20} | while read line; do branch=$(echo \"$line\" | awk 'BEGIN { FS = \"|\" }; { print $1 }' | tr -d '*'); ahead=$(git rev-list --count \"${refbranch:-origin/master}..${branch}\"); behind=$(git rev-list --count \"${branch}..${refbranch:-origin/master}\"); colorline=$(echo \"$line\" | sed 's/^[^|]*|//'); echo \"$ahead|$behind|$colorline\" | awk -F'|' -vOFS='|' '{$5=substr($5,1,70)}1' ; done | ( echo \"ahead|behind||branch|lastcommit|message|author\\n\" && cat) | column -ts'|';}; r"
+	logsf = "!f(){ git log --full-history -S $1 $2; };f" # ="log search file" usage: 'git logs "searchwords" <file>' ------- search "keyword" in specific/all files
+	logsc = "!f(){ git log --full-history --grep=$1; };f" # ="log search commit" usage: 'git logcs "searchwords"' ------- search "keyword" in log commits
+
+
+    lg1 = log --graph --source --abbrev-commit --decorate --date=relative --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)'
+    lg2 = log --graph --source --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n'' %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+    lg = log --graph --color --source --branches --decorate=full
+
+[core]
+    ignorecase = false
+    editor = vim
+	autocrlf = input
+	quotepath = false
+#    pager = less -F -X
+[pager]
+    branch = false
+    stash = false
+# Comment: Start of "Extra Block"
+# Comment: This is to unlock VSCode as your git diff and git merge tool
+[merge]
+    tool = vscode
+[mergetool "vscode"]
+    cmd = code --wait $MERGED
+[diff]
+    tool = vscode
+[difftool "vscode"]
+    cmd = code --wait --diff $LOCAL $REMOTE
+[pull]
+    rebase = false
+    default = current
+[push]
+	default = current
+
+
+# for shopee
+[url "gitlab@git.garena.com:"]
+    insteadOf = https://git.garena.com/
+# for bluwhale 
+# ref: https://stackoverflow.com/questions/60683677/how-to-match-ssh-config-based-on-url-path-or-ssh-arguments-for-github-deploy-ke
+[url "git@github-bluwhale:Blu-whale"]
+	insteadOf = git@github.com:Blu-whale
+[url "git@github-bluwhale:Blu-whale"]
+	insteadOf = https://github.com/Blu-whale
