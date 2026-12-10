@@ -1,0 +1,35 @@
+# brew install findutils
+#export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:$PATH"
+
+# 设置gnu-sed的环境变量
+#export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
+
+#All commands have been installed with the prefix "g".
+#If you need to use these commands with their normal names, you
+#can add a "gnubin" directory to your PATH from your bashrc like:
+#export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
+
+#GNU "awk" has been installed as "gawk".
+#If you need to use it as "awk", you can add a "gnubin" directory
+#to your PATH from your ~/.bashrc and/or ~/.zshrc like
+#export PATH="/opt/homebrew/opt/gawk/libexec/gnubin:$PATH"
+
+#Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
+#If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
+#export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+
+# brew 安装curl 使用优先 warning:this might cause the internet unreachable issue when using sdkman with command 'sdk list'
+#export PATH="/opt/homebrew/opt/curl/bin:$PATH"
+# For compilers to find curl you may need to set:
+#export LDFLAGS="-L/opt/homebrew/opt/curl/lib"
+#export CPPFLAGS="-I/opt/homebrew/opt/curl/include"
+
+# alias command ls
+alias ll="gls -alFh --time-style='+%Y-%b-%d' --color=auto --group-directories-first"
+alias la="gls -AF --color=auto"
+alias ls="gls -CF --color=auto"
+alias l="gls -CF --color=auto"
+
+alias grep="ggrep --color"
+alias egrep="ggrep -E --color"
+alias pgrep="ggrep -P --color"
